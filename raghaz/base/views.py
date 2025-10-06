@@ -69,10 +69,13 @@ def logout_view(request):
 def profile(request):
     wallet, _ = Wallet.objects.get_or_create(user=request.user)
     purchases = Purchase.objects.filter(buyer=request.user).order_by('-created_at')
+    commissions = Commission.objects.filter(user=request.user).order_by('-created_at')
+
     return render(request, "profile.html", {
         "user": request.user,
         "wallet": wallet,
-        "purchases": purchases
+        "purchases": purchases,
+        "commissions": commissions,
     })
 
 
@@ -107,36 +110,35 @@ def process_withdrawal(request, withdrawal_id):
 
     return render(request, 'process_withdrawal.html', {'form': form, 'withdrawal': withdrawal})
 
+
 @login_required
 def pay(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     amount = product.discounted_price or product.price
-    outputurl = f"https://sandbox.phonepe.com/pay?amount={amount}&product={product.id}"
 
     return render(request, 'pay.html', {
         'amount': amount,
-        'outputurl': outputurl
+        'outputurl': ""  
     })
+
 
 @login_required
 def purchase_product(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     user = request.user
     amount = product.discounted_price or product.price
-
-    # Generate unique order ID
     order_id = shortuuid.uuid()
 
-    # Create a pending Payment object
+
     payment = Payment.objects.create(
         user=user,
-        purchase=None,  # we will link it later after payment success
+        purchase=None,
         order_id=order_id,
         amount=amount,
         status='initiated'
     )
 
-    # === FIX: Use your actual variables here ===
+   
     token_resp = requests.post(auth_api + "/v1/oauth/token", data={
         "client_id": clientId,
         "client_secret": clientSecret,
@@ -146,10 +148,10 @@ def purchase_product(request, product_id):
 
     access_token = token_resp.json().get('access_token')
 
-    # === Prepare PhonePe Payment Request ===
+
     body = {
         "merchantOrderId": order_id,
-        "amount": int(amount * 100),  # in paise
+        "amount": int(amount * 100),
         "paymentFlow": {
             "type": "PG_CHECKOUT",
             "merchantUrls": {
@@ -166,7 +168,6 @@ def purchase_product(request, product_id):
                              })
 
     payurl = response.json().get('redirectUrl')
-
     if not payurl:
         messages.error(request, "Payment initialization failed. Try again.")
         return redirect('products')
@@ -189,7 +190,7 @@ def payment_return(request, order_id):
 
     access_token = token_resp.json().get('access_token')
 
-    # === Check payment status ===
+
     response = requests.get(f"{pg_api}/checkout/v2/order/{order_id}/status",
                             headers={
                                 "Content-Type": "application/json",
@@ -200,27 +201,67 @@ def payment_return(request, order_id):
     payment = get_object_or_404(Payment, order_id=order_id)
 
     if data.get("state") == "COMPLETED":
-        payment.status = "success"
-        payment.save()
+        with transaction.atomic(): 
+            payment.status = "success"
+            payment.save()
 
-        product_id = request.GET.get('product_id')
-        product = get_object_or_404(Product, id=product_id)
+            product_id = request.GET.get('product_id')
+            product = get_object_or_404(Product, id=product_id)
 
-        # Create purchase
-        purchase = Purchase.objects.create(
-            buyer=request.user,
-            product=product,
-            quantity=1,
-            total_amount=product.discounted_price or product.price
-        )
+          
+            purchase = Purchase.objects.create(
+                buyer=request.user,
+                product=product,
+                quantity=1,
+                total_amount=product.discounted_price or product.price
+            )
 
-        payment.purchase = purchase
-        payment.save()
+            payment.purchase = purchase
+            payment.save()
+
+           
+            distribute_commission(request.user, purchase)
 
         messages.success(request, "Payment successful! Product purchased.")
         return redirect('profile')
+
     else:
         payment.status = "failed"
         payment.save()
         messages.error(request, "Payment failed or pending. Try again.")
         return redirect('products')
+
+
+def distribute_commission(buyer, purchase):
+    """Distribute referral commission up to 3 levels deep."""
+    product = purchase.product
+    total_amount = purchase.total_amount
+    referrer = buyer.referrer
+
+    levels = [
+        ("Level 1", product.level1_percent),
+        ("Level 2", product.level2_percent),
+        ("Level 3", product.level3_percent),
+    ]
+
+    with transaction.atomic():
+        for level_name, percent in levels:
+            if not referrer:
+                break
+
+  
+            commission_amount = (total_amount * percent) / 100 
+            Commission.objects.create(
+                purchase=purchase,
+                user=referrer,
+                level=level_name,
+                amount=commission_amount
+            )
+
+        
+            wallet, _ = Wallet.objects.get_or_create(user=referrer)
+            wallet.balance += commission_amount
+            wallet.save()
+
+          
+            referrer = referrer.referrer

@@ -60,14 +60,14 @@
                 <p>No products purchased yet.</p>
             {% endif %}
         </div>
-<!-- Referral Info -->
+
 <div class="referral-card">
     <h2>My Referrals</h2>
 
-    <!-- User's referral code -->
+
     <p><strong>Your Referral Code:</strong> {{ user.referral_code }}</p>
 
-    <!-- Referral limit display -->
+
     <p>You can refer up to <strong>2 members</strong>.</p>
     <p>
         Currently referred: <strong>{{ user.referral_count }}</strong> /
@@ -78,7 +78,7 @@
         <p style="color: red; font-weight: bold;">You’ve reached your referral limit.</p>
     {% endif %}
 
-    <!-- Referral list -->
+ 
     {% if user.downlines.all %}
         <ul class="referral-list">
             {% for downline in user.downlines.all %}
@@ -97,6 +97,24 @@
 </div>
 
 
+<div class="commissions-card">
+    <h2>My Commissions</h2>
+    {% with commissions=user.commission_set.all %}
+        {% if commissions %}
+            <ul class="commission-list">
+                {% for commission in commissions %}
+                    <li>
+                        <strong>{{ commission.level }}:</strong> ₹{{ commission.amount }}
+                        <br>
+                        <small>From purchase of {{ commission.purchase.product.name }} by {{ commission.purchase.buyer.username }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No commissions earned yet.</p>
+        {% endif %}
+    {% endwith %}
+</div>
     </div>
 </div>
 
@@ -219,6 +237,37 @@
     color: #333;
 }
 
+.profile-page .commissions-card {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-page .commissions-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.profile-page .commissions-card h2 {
+    margin-bottom: 20px;
+    color: #081D0D;
+    font-size: 22px;
+    border-bottom: 2px solid #081D0D20;
+    padding-bottom: 10px;
+}
+
+.profile-page .commission-list {
+    list-style: none;
+    padding: 0;
+}
+
+.profile-page .commission-list li {
+    margin: 10px 0;
+    font-size: 15px;
+    color: #555;
+}
 </style>
 
 {% endblock %}
