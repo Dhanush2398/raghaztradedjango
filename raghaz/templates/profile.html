@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile - Raghaz{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-container">
+
+        <!-- Profile Info -->
+        <div class="profile-card">
+            <h2>My Profile</h2>
+            <div class="profile-info">
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Full Name:</strong> {{ user.full_name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ user.phone }}</p>
+                {% if user.referrer %}
+                    <p><strong>Referrer:</strong> {{ user.referrer.username }} ({{ user.referrer.full_name }})</p>
+                {% else %}
+                    <p><strong>Referrer:</strong> None</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Wallet Info -->
+        <div class="wallet-card">
+            <h2>Wallet</h2>
+            <p><strong>Balance:</strong> ₹{{ wallet.balance }}</p>
+            {% if wallet.last_withdrawal %}
+                <p><strong>Last Withdrawal:</strong> {{ wallet.last_withdrawal|date:"M d, Y H:i" }}</p>
+            {% else %}
+                <p><strong>Last Withdrawal:</strong> Never</p>
+            {% endif %}
+
+            <form method="post" style="margin-top:15px;">
+                {% csrf_token %}
+                {% if wallet.balance > 0 %}
+                    <button type="submit" class="btn">Request Withdrawal</button>
+                {% else %}
+                    <button type="button" class="btn" disabled>No Balance</button>
+                {% endif %}
+            </form>
+        </div>
+
+        <!-- Purchased Items -->
+        <div class="purchases-card">
+            <h2>Purchased Items</h2>
+            {% if purchases %}
+                <ul class="purchase-list">
+                    {% for purchase in purchases %}
+                        <li>
+                            <strong>{{ purchase.product.name }}</strong> - ₹{{ purchase.total_amount }}
+                            <br>
+                            <small>Purchased on: {{ purchase.created_at|date:"M d, Y H:i" }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No products purchased yet.</p>
+            {% endif %}
+        </div>
+<!-- Referral Info -->
+<div class="referral-card">
+    <h2>My Referrals</h2>
+
+    <!-- User's referral code -->
+    <p><strong>Your Referral Code:</strong> {{ user.referral_code }}</p>
+
+    <!-- Referral limit display -->
+    <p>You can refer up to <strong>2 members</strong>.</p>
+    <p>
+        Currently referred: <strong>{{ user.referral_count }}</strong> /
+        <strong>2</strong>
+    </p>
+
+    {% if user.referral_count >= 2 %}
+        <p style="color: red; font-weight: bold;">You’ve reached your referral limit.</p>
+    {% endif %}
+
+    <!-- Referral list -->
+    {% if user.downlines.all %}
+        <ul class="referral-list">
+            {% for downline in user.downlines.all %}
+                <li>
+                    {{ downline.full_name }} ({{ downline.username }})
+                    <br>
+                    <small>Joined on: {{ downline.created_at|date:"M d, Y" }}</small>
+                </li>
+            {% empty %}
+                <p>No users have registered with your referral code yet.</p>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No referrals yet.</p>
+    {% endif %}
+</div>
+
+
+    </div>
+</div>
+
+<style>
+.profile-page .profile-container {
+    max-width: 1000px;
+    margin: 0px auto 60px; 
+    padding: 200px 20px 0;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: 1fr;
+}
+
+@media(min-width: 768px) {
+    .profile-page .profile-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.profile-page .profile-card, 
+.profile-page .wallet-card, 
+.profile-page .purchases-card {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-page .profile-card:hover, 
+.profile-page .wallet-card:hover,
+.profile-page .purchases-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.profile-page .profile-card h2, 
+.profile-page .wallet-card h2,
+.profile-page .purchases-card h2 {
+    margin-bottom: 20px;
+    color: #081D0D;
+    font-size: 22px;
+    border-bottom: 2px solid #081D0D20;
+    padding-bottom: 10px;
+}
+
+.profile-page .profile-info p, 
+.profile-page .wallet-card p,
+.profile-page .purchase-list li {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.profile-page .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #081D0D;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.profile-page .btn:hover {
+    background: #0b2a0e;
+    transform: translateY(-2px);
+}
+
+.profile-page .purchase-list {
+    list-style: none;
+    padding: 0;
+}
+
+@media(max-width: 480px) {
+    .profile-page .profile-container {
+        margin: 0px 10px 40px;
+        gap: 20px;
+    }
+    .profile-page .profile-card, 
+    .profile-page .wallet-card,
+    .profile-page .purchases-card {
+        padding: 20px 15px;
+    }
+    .profile-page .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+.profile-page .referral-card {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-page .referral-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.profile-page .referral-card h2 {
+    margin-bottom: 20px;
+    color: #081D0D;
+    font-size: 22px;
+    border-bottom: 2px solid #081D0D20;
+    padding-bottom: 10px;
+}
+
+.profile-page .referral-list {
+    list-style: none;
+    padding: 0;
+}
+
+.profile-page .referral-list li {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+</style>
+
+{% endblock %}

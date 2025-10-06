@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Products - Raghaz{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">Products</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Products</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Our Products Section Start -->
+<div class="our-products">
+    <div class="container">
+        <div class="row section-row align-items-center">
+            <div class="col-lg-12">
+                <div class="section-title section-title-center">
+                    <h3 class="wow fadeInUp">Our Products</h3>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">Earn Through Products You Love</h2>
+                    <p class="wow fadeInUp" data-wow-delay="0.2s">
+                        At Raghaz Trade, we bring you trusted products that enhance your lifestyle.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row product-item-list">
+            {% for product in products %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-item wow fadeInUp" data-wow-delay="{{ forloop.counter0|add:'0.2' }}s">
+
+                    <!-- Product Image -->
+                    <div class="product-image">
+                        <figure>
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                            {% endif %}
+                        </figure>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="product-item-body">
+                        <div class="product-content">
+                            <h3>{{ product.name }}</h3>
+                        </div>
+                        
+                        <div class="product-price">
+                            {% if product.discounted_price %}
+                                <h3><span>₹{{ product.price }}</span> ₹{{ product.discounted_price }}</h3>
+                            {% else %}
+                                <h3>₹{{ product.price }}</h3>
+                            {% endif %}
+                        </div>
+
+                        <!-- Buy Button -->
+                        <div class="product-actions">
+                            {% if request.user.is_authenticated %}
+                                <a href="{% url 'purchase_product' product.id %}" class="btn-buy">
+                                    <i class="fa fa-shopping-bag"></i> Buy Now
+                                </a>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn-buy">
+                                    <i class="fa fa-sign-in"></i> Login to Buy
+                                </a>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <p>No products available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Our Products Section End -->
+{% endblock content %}

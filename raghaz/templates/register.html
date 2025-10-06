@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Register - Raghaz{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <h2>Register</h2>
+
+
+        {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-messages mb-3">
+                    {{ form.non_field_errors }}
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+          <div class="input-group">
+    <label for="id_username">Username</label>
+    {% render_field form.username placeholder="Enter your username" class="form-control" %}
+</div>
+
+<div class="input-group">
+    <label for="id_email">Email</label>
+    {% render_field form.email placeholder="Enter your email" class="form-control" %}
+</div>
+
+<div class="input-group">
+    <label for="id_full_name">Full Name</label>
+    {% render_field form.full_name placeholder="Enter your full name" class="form-control" %}
+</div>
+
+<div class="input-group">
+    <label for="id_phone">Phone Number</label>
+    {% render_field form.phone placeholder="Enter your phone number" class="form-control" %}
+</div>
+
+<div class="input-group password-group">
+    <label for="id_password1">Password</label>
+    {% render_field form.password1 placeholder="Create a password" class="form-control" %}
+    <span class="toggle-password" onclick="togglePassword('id_password1', this)">👁️</span>
+</div>
+
+<div class="input-group password-group">
+    <label for="id_password2">Confirm Password</label>
+    {% render_field form.password2 placeholder="Confirm your password" class="form-control" %}
+    <span class="toggle-password" onclick="togglePassword('id_password2', this)">👁️</span>
+</div>
+
+<div class="input-group">
+    <label for="id_referrer_code">Referrer ID (Optional)</label>
+    {% render_field form.referrer_code placeholder="Enter referral code" class="form-control" %}
+</div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <p class="toggle-text">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<script>
+function togglePassword(inputId, icon) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "🙈";
+    } else {
+        input.type = "password";
+        icon.textContent = "👁️";
+    }
+}
+</script>
+{% endblock content %}

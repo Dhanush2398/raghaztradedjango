@@ -1,0 +1,592 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}about - Raghaz{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <!-- Page Header Box Start -->
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">About us</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'home' %}">home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">About us</li>
+                        </ol>
+                    </nav>
+                </div>
+                <!-- Page Header Box End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="our-scrolling-ticker">
+    <div class="scrolling-ticker-box">
+        <div class="scrolling-content">
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Financial Freedom</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Trusted Network</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Product Rewards</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Global Community</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Grow with Raghaz</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Sustainable Income</span>
+        </div>
+
+        <div class="scrolling-content">
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Financial Freedom</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Trusted Network</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Product Rewards</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Global Community</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Grow with Raghaz</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Sustainable Income</span>
+        </div>
+    </div>
+</div>
+
+<!-- About Us Section Start -->
+<div class="about-us">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Left Column: Images -->
+            <div class="col-lg-6">
+                <div class="about-image-box">
+                    <div class="about-image">
+                        <figure class="image-anime reveal">
+                            <img src="{% static 'images/gallery/1.jpg' %}" alt="Raghaz Trade Products">
+                        </figure>
+
+                        <div class="contact-us-circle">
+                            <a href="{% url 'contact' %}"><img src="{% static 'images/contact.svg' %}" alt="Contact Us"></a>
+                        </div>
+                    </div>
+
+                    <div class="about-image-item-box">
+                        <div class="about-image-item">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-about-image-item.svg' %}" alt="">
+                            </div>
+                            <div class="about-image-item-content">
+                                <h2><span class="counter">100</span>%</h2>
+                                <h3>Member Satisfaction</h3>
+                            </div>
+                        </div>
+
+                        <div class="about-image">
+                            <figure class="image-anime reveal">
+                                <img src="{% static 'images/gallery/2.jpg' %}" alt="Raghaz Trade Network">
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Content -->
+            <div class="col-lg-6">
+                <div class="about-us-content">
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">About Us</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Building Wealth Through Products & Community</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">
+                            Raghaz Trade empowers individuals through high-quality products and a rewarding MLM ecosystem. 
+                            Our mission is to help members grow their network, earn commissions from products, and achieve sustainable income.
+                        </p>
+                    </div>
+
+                    <div class="about-us-body wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="about-body-item active">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-about-body-1.svg' %}" alt="">
+                            </div>
+                            <div class="about-body-content">
+                                <h3>Integrity & Transparency</h3>
+                                <p>We ensure transparency in product commissions, referrals, and payouts, giving every member a fair and rewarding experience.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-body-item">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-about-body-2.svg' %}" alt="">
+                            </div>
+                            <div class="about-body-content">
+                                <h3>Empowering Growth</h3>
+                                <p>Through product training, mentorship, and a strong community, members can expand their network, increase earnings, and achieve long-term success.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About Us Section End -->
+
+ 
+<!-- Why Choose Us Section Start -->
+<div class="why-choose-us">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="why-choose-content">
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Why Choose Us</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">
+                            Building Wealth, Trust & Opportunities Together
+                        </h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">
+                            At Raghaz Trade, we go beyond selling products.  
+                            We empower individuals to earn through our product-based MLM plan,  
+                            provide transparent business practices,  
+                            and create a strong community for long-term success.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-list wow fadeInUp" data-wow-delay="0.4s">
+                        <ul>
+                            <li>Lucrative Earning Potential</li>
+                            <li>Trusted Products with Genuine Value</li>
+                            <li>Step-by-Step Business Guidance</li>
+                            <li>Strong & Supportive Community</li>
+                        </ul>
+                    </div>
+
+                    <div class="why-choose-body">
+                        <div class="why-choose-experience">
+                            <h2><span class="counter">10</span>+</h2>
+                            <p>Years of Business Expertise</p>
+                        </div>
+
+                        <div class="why-choose-item-list">
+                            <div class="why-choose-item wow fadeInUp" data-wow-delay="0.6s">
+                                <h3>Financial Growth</h3>
+                                <p>Earn attractive rewards and bonuses through our simple product-based MLM plan.</p>
+                            </div>
+
+                            <div class="why-choose-item wow fadeInUp" data-wow-delay="0.8s">
+                                <h3>Trusted & Transparent</h3>
+                                <p>We provide quality products, fair practices, and a transparent commission system.</p>
+                            </div>
+                        </div>                            
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="why-choose-image">
+                    <div class="why-choose-img-1">
+                        <figure>
+                            <img src="{% static 'images/gallery/3.webp' %}" alt="Products and Community">
+                        </figure>
+                    </div>
+                    <div class="why-choose-img-2">
+                        <figure>
+                            <img src="{% static 'images/gallery/4.png' %}" alt="Raghaz Trade Team">
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12">
+                <div class="why-choose-counter-list wow fadeInUp">
+                    <div class="why-choose-counter-item">
+                        <h2><span class="counter">10</span>+</h2>
+                        <p>Years of Experience</p>
+                    </div>
+                    <div class="why-choose-counter-item">
+                        <h2><span class="counter">10</span>k</h2>
+                        <p>Active Members</p>
+                    </div>
+                    <div class="why-choose-counter-item">
+                        <h2><span class="counter">1</span>L+</h2>
+                        <p>Products Sold</p>
+                    </div>
+                    <div class="why-choose-counter-item">
+                        <h2><span class="counter">500</span>+</h2>
+                        <p>Business Leaders Created</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Why Choose Us Section End -->
+
+
+<!-- Our Benefits Section Start -->
+<div class="our-benefits">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-12">
+                <div class="section-title section-title-center">
+                    <h3 class="wow fadeInUp">Our Benefits</h3>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">
+                        Unlock opportunities with Raghaz Trade
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 order-1">
+                <div class="our-benefits-list">
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-1.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Financial Freedom</h3>
+                            <p>Earn income through our rewarding product-based MLM structure and bonuses.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-2.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Low Investment, High Returns</h3>
+                            <p>Start your MLM journey with minimal cost and unlock limitless growth.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-3.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Proven Business Model</h3>
+                            <p>Structured for stability and long-term product-based success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 order-lg-2 order-md-3 order-2">
+                <div class="our-benefits-image">
+                    <figure>
+                        <img src="{% static 'images/gallery/8.png' %}" alt="Raghaz Trade Products">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 order-lg-3 order-md-2 order-3">
+                <div class="our-benefits-list">
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-4.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Trusted Products</h3>
+                            <p>High-quality products that customers love and keep buying.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-5.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Community Support</h3>
+                            <p>Grow together with product training, mentorship, and team guidance.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-benefit-6.svg' %}" alt="">
+                        </div>
+                        <div class="benefit-item-content">
+                            <h3>Fast & Reliable Payouts</h3>
+                            <p>Receive commissions promptly with a secure and transparent system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Benefits Section End -->
+
+
+<!-- How Raghaz Trade Works Section Start -->
+<div class="premium-ingredients">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5">
+                <div class="our-ingredients-content">
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">How Raghaz Trade Works</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Transparent Earnings Distribution</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">
+                            At Raghaz Trade, we ensure fair and clear earnings for every member.  
+                            Here’s how a product purchase generates commissions across your network.  
+                            Example: Product Price = <strong>₹123</strong>.
+                        </p>
+                    </div>
+
+                    <div class="ingredients-body wow fadeInUp" data-wow-delay="0.4s">
+                        <h3>Earnings Breakdown</h3>
+                        <ul>
+                            <li>Product Price: <strong>₹123</strong></li>
+                            <li>Company Share: <strong>₹45</strong></li>
+                            <li>Distribution Pool (for your network): <strong>₹75</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="ingredients-image-box">
+                    <div class="our-ingredients-image">
+                        <figure class="image-anime">
+                            <img src="{% static 'images/gallery/5.png' %}" alt="Earnings Distribution">
+                        </figure>
+                    </div>
+
+                    <div class="ingredient-item-list">
+                        <div class="ingredient-item wow fadeInUp">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-ingredient-item-1.svg' %}" alt="">
+                            </div>
+                            <div class="ingredient-item-content">
+                                <h3>Parent</h3>
+                                <p>Earns <strong>₹39</strong> from every product purchase in your direct network.</p>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-item wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-ingredient-item-2.svg' %}" alt="">
+                            </div>
+                            <div class="ingredient-item-content">
+                                <h3>Grandparent</h3>
+                                <p>Earns <strong>₹23</strong> from purchases made by the next level of your network.</p>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-item wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="icon-box">
+                                <img src="{% static 'images/icon-ingredient-item-3.svg' %}" alt="">
+                            </div>
+                            <div class="ingredient-item-content">
+                                <h3>Great Grandparent</h3>
+                                <p>Earns <strong>₹16.4</strong> from purchases made by the level below the grandparent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- How Raghaz Trade Works Section End -->
+<!-- Our Testimonials Section Start -->
+<div class="our-testimonials">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-12">
+                <!-- Section Title Start -->
+                <div class="section-title section-title-center">
+                    <h3 class="wow fadeInUp">Our Testimonials</h3>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">
+                        Trusted by members, rewarded through products, remembered for growth
+                    </h2>
+                </div>
+                <!-- Section Title End -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- Testimonial Slider Start -->
+                <div class="testimonial-slider">
+                    <div class="swiper">
+                        <div class="swiper-wrapper" data-cursor-text="Drag">
+                            <!-- Testimonial Slide Start -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote">
+                                        <img src="{% static 'images/testimonial-quote.svg' %}" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p>Raghaz Trade gave me a new source of income. The product-based MLM structure is transparent, and I started earning from my network within weeks.</p>
+                                    </div>
+                                    <div class="author-info">
+                                        <div class="author-content">
+                                            <h3>Rahul Sharma</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Testimonial Slide End -->
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote">
+                                        <img src="{% static 'images/testimonial-quote.svg' %}" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p>Easy to join, easy to grow. I love how Raghaz Trade rewards not just my efforts but also my team’s success through product sales.</p>
+                                    </div>
+                                    <div class="author-info">
+                                        <div class="author-content">
+                                            <h3>Priya Menon</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote">
+                                        <img src="{% static 'images/testimonial-quote.svg' %}" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p>With just a small investment in products, I’ve built a strong income stream. The referral benefits are clear and rewarding.</p>
+                                    </div>
+                                    <div class="author-info">
+                                        <div class="author-content">
+                                            <h3>Arjun Patel</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote">
+                                        <img src="{% static 'images/testimonial-quote.svg' %}" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p>The platform is simple and secure. I can see my product earnings clearly, and payouts are always on time. Highly recommended!</p>
+                                    </div>
+                                    <div class="author-info">
+                                        <div class="author-content">
+                                            <h3>Neha Verma</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote">
+                                        <img src="{% static 'images/testimonial-quote.svg' %}" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p>I was new to MLM, but Raghaz Trade made it easy. The training and support on product sales helped me grow quickly and confidently.</p>
+                                    </div>
+                                    <div class="author-info">
+                                        <div class="author-content">
+                                            <h3>Amit Desai</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-pagination"></div>
+                    </div>
+                </div>
+                <!-- Testimonial Slider End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Testimonials Section End -->
+
+<!-- Our FAQs Section Start -->
+<div class="our-faqs">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <!-- FAQs Content Start -->
+                <div class="faqs-content">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Frequently Asked Questions</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">
+                            Learn more about Raghaz Trade, MLM & earnings
+                        </h2>
+                    </div>
+                    <!-- Section Title End -->
+
+                    <!-- FAQ Accordion Start -->
+                    <div class="faq-accordion accordion" id="accordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item wow fadeInUp">
+                            <h2 class="accordion-header" id="heading1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                    Q1. How does Raghaz Trade MLM system work?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#accordion">
+                                <div class="accordion-body">
+                                    Raghaz Trade works on a multi-level marketing model. When you sell a product or refer someone, you earn commissions. You also get rewards from the sales made by your downline (your referrals, their referrals, etc.).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.2s">
+                            <h2 class="accordion-header" id="heading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                    Q2. How is commission distributed?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#accordion">
+                                <div class="accordion-body">
+                                    Example: Product costs ₹123. Company keeps ₹45. Remaining ₹75 is distributed as commission: Parent earns ₹39, Grandparent ₹23, Great-Grandparent ₹16.4.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.4s">
+                            <h2 class="accordion-header" id="heading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                    Q3. How can I register and start earning?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#accordion">
+                                <div class="accordion-body">
+                                    Click the Register button, create an account, and purchase your first product. Once registered, start referring people and earning commissions instantly.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.6s">
+                            <h2 class="accordion-header" id="heading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                    Q4. How do I withdraw my earnings?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#accordion">
+                                <div class="accordion-body">
+                                    Withdraw earnings directly to your bank account or UPI. Once your balance reaches the minimum withdrawal amount, request a payout from your dashboard.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Accordion End -->
+                </div>
+                <!-- FAQs Content End -->
+            </div>
+
+            <div class="col-lg-5">
+                <!-- FAQs Image Start -->
+                <div class="faqs-image">
+                    <div class="faqs-img">
+                        <figure class="image-anime">
+                            <img src="{% static 'images/gallery/6.jpg' %}" alt="FAQs Image">
+                        </figure>
+                    </div>
+                </div>
+                <!-- FAQs Image End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our FAQs Section End -->
+
+{% endblock content%}

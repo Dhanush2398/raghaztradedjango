@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}conatct - Raghaz{% endblock %}
+
+{% block content %}
+
+<!-- Page Header Start -->
+<div class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <!-- Page Header Box Start -->
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">Contact us</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'home' %}">home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Contact us</li>
+                        </ol>
+                    </nav>
+                </div>
+                <!-- Page Header Box End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+
+<div class="our-scrolling-ticker">
+    <div class="scrolling-ticker-box">
+        <div class="scrolling-content">
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Financial Freedom</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Trusted Network</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Product Rewards</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Global Community</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Grow with Raghaz</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Sustainable Income</span>
+        </div>
+
+        <div class="scrolling-content">
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Financial Freedom</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Trusted Network</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Product Rewards</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Global Community</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Grow with Raghaz</span>
+            <span><img src="{% static 'images/icon-sparkle-white.svg' %}" alt="">Sustainable Income</span>
+        </div>
+    </div>
+</div>
+
+<!-- Page Contact Us Start -->
+<div class="page-contact-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- Contact Info List Start -->
+                <div class="contact-info-list">
+                    <!-- Contact Info Item Start -->
+                    <div class="contact-info-item wow fadeInUp">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-phone-white.svg' %}" alt="">
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Contact Us</h3>
+                            <p><a href="tel:+9123456789">+91 123456789</a></p>
+                            <p><a href="tel:+91978645132">+91 978645132</a></p>
+                        </div>
+                    </div>
+                    <!-- Contact Info Item End -->
+
+                    <!-- Contact Info Item Start -->
+                    <div class="contact-info-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-mail-white.svg' %}" alt="">
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>E - mail</h3>
+                            <p><a href="mailto:raghaztrade@gmail.com">raghaztrade@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <!-- Contact Info Item End -->
+                    
+                    <!-- Contact Info Item Start -->
+                    <div class="contact-info-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-location-white.svg' %}" alt="">
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Address</h3>
+                            <p>Bengaluru</p>
+                        </div>
+                    </div>
+                    <!-- Contact Info Item End -->
+                    
+                    <!-- Contact Info Item Start -->
+                    <div class="contact-info-item wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="icon-box">
+                            <img src="{% static 'images/icon-clock-white.svg' %}" alt="">
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Working hours</h3>
+                            <p>Mon-Sat : 10am to 07pm</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    <!-- Contact Info Item End -->
+                </div>
+                <!-- Contact Info List End -->
+            </div>
+
+            <div class="col-lg-12">
+                <!-- Contact Us Form Start -->
+                <div class="conatct-us-form">
+                    <!-- Google Map Iframe Start -->
+                    <div class="google-map-iframe">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.84916296526!2d77.6309395!3d12.9539974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1758272746096!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <!-- Google Map Iframe End -->
+                    
+                    <!-- Contact Form Start -->
+                    <div class="contact-form dark-section">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h2 class="text-anime-style-3" data-cursor="-opaque">Send us message</h2>
+                        </div>
+                        <!-- Section Title End -->
+                        
+                        <!-- Contact Form Start -->
+                        <form id="contactForm" action="#" method="POST" data-toggle="validator" class="wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="row">
+                                <div class="form-group col-md-6 mb-4">
+                                    <input type="text" name="fname" class="form-control" id="fname" placeholder="First Name" required>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+        
+                                <div class="form-group col-md-6 mb-4">
+                                    <input type="text" name="lname" class="form-control" id="lname" placeholder="Last Name" required>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+        
+                                <div class="form-group col-md-6 mb-4">
+                                    <input type="email" name ="email" class="form-control" id="email" placeholder="Email" required>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+                                
+                                <div class="form-group col-md-6 mb-4">
+                                    <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone" required>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+        
+                                <div class="form-group col-md-12 mb-5">
+                                    <textarea name="message" class="form-control" id="message" rows="4" placeholder="Message..."></textarea>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+        
+                                <div class="col-lg-12">
+                                    <div class="contact-form-btn">
+                                        <button type="submit" class="btn-default btn-highlighted"><span>Submit Message</span></button>
+                                        <div id="msgSubmit" class="h3 hidden"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- Contact Form End -->
+                    </div>
+                    <!-- Contact Form End -->
+                </div>
+                <!-- Contact Us Form End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Contact Us End -->
+{% endblock content%}
